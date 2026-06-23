@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FreshMart Grocery Store</title>
+  <style>
+    body { font-family: Arial; margin:0; background:#f2f2f2; }
+
+    header {
+      background: green;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .container {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .card {
+      background:white;
+      width:220px;
+      margin:10px;
+      padding:10px;
+      border-radius:10px;
+      box-shadow:0 0 6px gray;
+      text-align:center;
+    }
+
+    .card img {
+      width:100%;
+      height:130px;
+      object-fit:cover;
+      border-radius:10px;
+    }
+
+    .price { color:green; font-weight:bold; }
+
+    button {
+      background:green;
+      color:white;
+      border:none;
+      padding:8px;
+      margin-top:5px;
+      cursor:pointer;
+      border-radius:5px;
+      width:100%;
+    }
+
+    footer {
+      background:#222;
+      color:white;
+      text-align:center;
+      padding:10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>🛒 FreshMart Grocery Store</header>
+
+<div class="container">
+
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Rice_paddy_field.jpg">
+    <h3>Rice</h3>
+    <p class="price">₹60 / kg</p>
+    <button onclick="order('Rice 1kg')">Order</button>
+  </div>
+
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Wheat_close-up.jpg">
+    <h3>Wheat</h3>
+    <p class="price">₹40 / kg</p>
+    <button onclick="order('Wheat 1kg')">Order</button>
+  </div>
+
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/White_sugar.jpg">
+    <h3>Sugar</h3>
+    <p class="price">₹45 / kg</p>
+    <button onclick="order('Sugar 1kg')">Order</button>
+  </div>
+
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Sea_salt.jpg">
+    <h3>Salt</h3>
+    <p class="price">₹20 / kg</p>
+    <button onclick="order('Salt 1kg')">Order</button>
+  </div>
+
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Olive_oil_bottle.jpg">
+    <h3>Cooking Oil</h3>
+    <p class="price">₹150 / L</p>
+    <button onclick="order('Oil 1L')">Order</button>
+  </div>
+
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Vegetables.jpg">
+    <h3>Vegetables</h3>
+    <p class="price">₹40 / kg</p>
+    <button onclick="order('Vegetables 1kg')">Order</button>
+  </div>
+
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Fruits.jpg">
+    <h3>Fruits</h3>
+    <p class="price">₹80 / kg</p>
+    <button onclick="order('Fruits 1kg')">Order</button>
+  </div>
+
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Milk_glass.jpg">
+    <h3>Milk</h3>
+    <p class="price">₹30 / litre</p>
+    <button onclick="order('Milk 1L')">Order</button>
+  </div>
+
+</div>
+
+<footer>
+  📞 WhatsApp Order Available
+</footer>
+
+<script>
+function order(item) {
+  let phone = "919211617940"; // apna number
+  let msg = "Hi, I want to order: " + item;
+  let url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
