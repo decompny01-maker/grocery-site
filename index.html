@@ -1,141 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>FreshMart Grocery Store</title>
-  <style>
-    body { font-family: Arial; margin:0; background:#f2f2f2; }
+<meta charset="UTF-8">
+<title>HM Store Instamart</title>
 
-    header {
-      background: green;
-      color: white;
-      text-align: center;
-      padding: 20px;
-      font-size: 30px;
-      font-weight: bold;
-    }
+<style>
+body{font-family:Arial;margin:0;background:#f5f5f5;}
 
-    .container {
-      display:flex;
-      flex-wrap:wrap;
-      justify-content:center;
-      padding:20px;
-    }
+header{
+background:green;color:white;padding:15px;text-align:center;font-size:24px;
+}
 
-    .card {
-      background:white;
-      width:220px;
-      margin:10px;
-      padding:10px;
-      border-radius:10px;
-      box-shadow:0 0 6px gray;
-      text-align:center;
-    }
+.topbar{
+display:flex;justify-content:center;gap:10px;padding:10px;background:#0a7a0a;
+}
 
-    .card img {
-      width:100%;
-      height:130px;
-      object-fit:cover;
-      border-radius:10px;
-    }
+input{
+padding:8px;width:200px;border:none;border-radius:5px;
+}
 
-    .price { color:green; font-weight:bold; }
+.container{
+display:flex;flex-wrap:wrap;justify-content:center;padding:10px;
+}
 
-    button {
-      background:green;
-      color:white;
-      border:none;
-      padding:8px;
-      margin-top:5px;
-      cursor:pointer;
-      border-radius:5px;
-      width:100%;
-    }
+.card{
+background:white;width:200px;margin:10px;border-radius:10px;
+box-shadow:0 0 5px gray;text-align:center;overflow:hidden;
+}
 
-    footer {
-      background:#222;
-      color:white;
-      text-align:center;
-      padding:10px;
-    }
-  </style>
+.card img{width:100%;height:120px;object-fit:cover;}
+
+button{
+background:green;color:white;border:none;padding:8px;width:100%;
+cursor:pointer;
+}
+
+button:hover{background:darkgreen;}
+
+.cart{
+position:fixed;right:10px;top:100px;
+background:white;padding:10px;width:250px;
+box-shadow:0 0 10px gray;border-radius:10px;
+}
+
+.admin{
+position:fixed;left:10px;top:100px;
+background:white;padding:10px;width:200px;
+box-shadow:0 0 10px gray;border-radius:10px;
+display:none;
+}
+
+footer{text-align:center;background:#222;color:white;padding:10px;margin-top:20px;}
+</style>
 </head>
 
 <body>
 
-<header>🛒 FreshMart Grocery Store</header>
+<header>🛒 HM STORE INSTAMART</header>
 
-<div class="container">
-
-  <div class="card">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Rice_paddy_field.jpg">
-    <h3>Rice</h3>
-    <p class="price">₹60 / kg</p>
-    <button onclick="order('Rice 1kg')">Order</button>
-  </div>
-
-  <div class="card">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Wheat_close-up.jpg">
-    <h3>Wheat</h3>
-    <p class="price">₹40 / kg</p>
-    <button onclick="order('Wheat 1kg')">Order</button>
-  </div>
-
-  <div class="card">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2c/White_sugar.jpg">
-    <h3>Sugar</h3>
-    <p class="price">₹45 / kg</p>
-    <button onclick="order('Sugar 1kg')">Order</button>
-  </div>
-
-  <div class="card">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Sea_salt.jpg">
-    <h3>Salt</h3>
-    <p class="price">₹20 / kg</p>
-    <button onclick="order('Salt 1kg')">Order</button>
-  </div>
-
-  <div class="card">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3d/Olive_oil_bottle.jpg">
-    <h3>Cooking Oil</h3>
-    <p class="price">₹150 / L</p>
-    <button onclick="order('Oil 1L')">Order</button>
-  </div>
-
-  <div class="card">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Vegetables.jpg">
-    <h3>Vegetables</h3>
-    <p class="price">₹40 / kg</p>
-    <button onclick="order('Vegetables 1kg')">Order</button>
-  </div>
-
-  <div class="card">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Fruits.jpg">
-    <h3>Fruits</h3>
-    <p class="price">₹80 / kg</p>
-    <button onclick="order('Fruits 1kg')">Order</button>
-  </div>
-
-  <div class="card">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Milk_glass.jpg">
-    <h3>Milk</h3>
-    <p class="price">₹30 / litre</p>
-    <button onclick="order('Milk 1L')">Order</button>
-  </div>
-
+<div class="topbar">
+<input type="text" id="search" placeholder="Search grocery..." onkeyup="filterItems()">
+<button onclick="checkout()">Checkout</button>
+<button onclick="toggleAdmin()">Admin</button>
 </div>
 
+<!-- ADMIN PANEL -->
+<div class="admin" id="adminPanel">
+<h3>Admin Panel</h3>
+<input id="newItem" placeholder="Item name">
+<input id="newPrice" placeholder="Price">
+<button onclick="addItem()">Add Item</button>
+</div>
+
+<!-- CART -->
+<div class="cart">
+<h3>🛒 Cart</h3>
+<div id="cart"></div>
+<h4 id="total">Total: ₹0</h4>
+<button onclick="upiPay()">Pay via UPI</button>
+<button onclick="whatsappOrder()">WhatsApp Order</button>
+</div>
+
+<!-- PRODUCTS -->
+<div class="container" id="productList"></div>
+
 <footer>
-  📞 WhatsApp Order Available
+HM Store | Fast Delivery 🚚 15 Minutes
 </footer>
 
 <script>
-function order(item) {
-  let phone = "919211617940"; // apna number
-  let msg = "Hi, I want to order: " + item;
-  let url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg);
-  window.open(url, "_blank");
+
+let phone="919211617940";
+
+let products=[
+{name:"Rice",price:60,img:"https://dummyimage.com/200x120/ffd966/000&text=Rice"},
+{name:"Wheat",price:40,img:"https://dummyimage.com/200x120/f4cccc/000&text=Wheat"},
+{name:"Sugar",price:45,img:"https://dummyimage.com/200x120/fff2cc/000&text=Sugar"},
+{name:"Salt",price:20,img:"https://dummyimage.com/200x120/d9ead3/000&text=Salt"},
+{name:"Oil",price:150,img:"https://dummyimage.com/200x120/cfe2f3/000&text=Oil"},
+{name:"Milk",price:30,img:"https://dummyimage.com/200x120/f9cb9c/000&text=Milk"},
+];
+
+let cart=[];
+
+function render(){
+let html="";
+products.forEach((p,i)=>{
+html+=`
+<div class="card">
+<img src="${p.img}">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+<button onclick="addToCart(${i})">Add to Cart</button>
+</div>`;
+});
+document.getElementById("productList").innerHTML=html;
 }
+render();
+
+function addToCart(i){
+cart.push(products[i]);
+updateCart();
+}
+
+function updateCart(){
+let html="";
+let total=0;
+cart.forEach((c,i)=>{
+html+=`<p>${c.name} - ₹${c.price} <button onclick="removeItem(${i})">X</button></p>`;
+total+=c.price;
+});
+document.getElementById("cart").innerHTML=html;
+document.getElementById("total").innerText="Total: ₹"+total;
+}
+
+function removeItem(i){
+cart.splice(i,1);
+updateCart();
+}
+
+function filterItems(){
+let val=document.getElementById("search").value.toLowerCase();
+let cards=document.querySelectorAll(".card");
+cards.forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(val)?"block":"none";
+});
+}
+
+function checkout(){
+alert("Proceed to payment or WhatsApp order");
+}
+
+function upiPay(){
+let total=cart.reduce((a,b)=>a+b.price,0);
+let upi="upi://pay?pa=yourupi@upi&pn=HMStore&am="+total+"&cu=INR";
+window.open(upi,"_blank");
+}
+
+function whatsappOrder(){
+let msg="Order:\n";
+cart.forEach(c=>msg+=c.name+" - ₹"+c.price+"\n");
+let url="https://wa.me/"+phone+"?text="+encodeURIComponent(msg);
+window.open(url,"_blank");
+}
+
+function toggleAdmin(){
+let p=document.getElementById("adminPanel");
+p.style.display=p.style.display=="block"?"none":"block";
+}
+
+function addItem(){
+let n=document.getElementById("newItem").value;
+let pr=+document.getElementById("newPrice").value;
+products.push({
+name:n,
+price:pr,
+img:"https://dummyimage.com/200x120/cccccc/000&text="+n
+});
+render();
+}
+
 </script>
 
 </body>
